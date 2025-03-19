@@ -241,4 +241,3 @@ docker run -it --entrypoint=/bin/sh gcr.io/distroless/base:debug
 ✔ **They remove unnecessary tools like shells and package managers, reducing attack surfaces.**  
 ✔ **Ideal for microservices, CI/CD, and secure containerized apps.**  
 
-Would you like a **step-by-step guide to converting your containers to Distroless?** 🚀
