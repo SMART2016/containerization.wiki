@@ -5,5 +5,9 @@
 5. [Key Distribution in APKO Image Generation](https://github.com/SMART2016/containerization/wiki/5.-Key-distributed-in-APKO-image-generation)
 6. [APKO Easy Reproducibility as Compared to Docker](https://github.com/SMART2016/containerization/wiki/6.-APKO-Easy-Reproducibility-as-Compared-to-Docker)
 7. [SBOM (Software Bill of Materials)](https://github.com/SMART2016/containerization/wiki/7.-SBOM)
+8. Hands-On Guide to SBOM
+9. Integrating SBOM Generation & Security Scanning into Your Container Workflow
+10. Distributing Public Key Signed by trusted CA
+11. Adding Trusted CA in containers
 
 ii. [Glossary](https://github.com/SMART2016/containerization/wiki/Glossary)
