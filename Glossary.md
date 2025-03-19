@@ -1,21 +1,17 @@
 # **Fully rootless**
 	
  **Fully rootless** means that a Docker image can be **built, executed, and run without requiring root (privileged) access**inside the container or on the host system. This is particularly important for security, as running processes as **root inside a container can pose security risks** if the container is compromised.
-	- A **fully rootless** Docker image implies:
-		1. **No root user inside the container**:
-		    
-		    - The container does **not** run as `root` by default.
-		    - Instead, it runs as an unprivileged user (e.g., UID `1000` or `nobody`).
-		2. **No root access required to build/run the container**:
-		    
-		    - The image can be built and run **without requiring root privileges** on the host.
-		    - Typically used with **Rootless Docker**, which allows running containers without root privileges.
-		3. **No setuid binaries or privileged operations**:
-		    
-		    - The image does not include binaries or operations that require **elevated privileges** (e.g., `sudo`, `setcap`, `chown root`).
-		4. **Complies with container security best practices**:
-		    
-		    - Useful for environments like **Kubernetes** or **Podman**, where security policies (e.g., OpenShift's SCC) **prevent running as root**.
+* A **fully rootless** Docker image implies:
+> 1. **No root user inside the container**:
+> > * The container does **not** run as `root` by default.
+> > * Instead, it runs as an unprivileged user (e.g., UID `1000` or `nobody`).
+> 2. **No root access required to build/run the container**:
+> > * The image can be built and run **without requiring root privileges** on the host.
+> > * Typically used with **Rootless Docker**, which allows running containers without root privileges.
+> 3. **No setuid binaries or privileged operations**:
+> > * The image does not include binaries or operations that require **elevated privileges** (e.g., `sudo`, `setcap`, `chown root`).
+> 4. **Complies with container security best practices**:
+> > * Useful for environments like **Kubernetes** or **Podman**, where security policies (e.g., OpenShift's SCC) **prevent running as root**.
 
 
 
