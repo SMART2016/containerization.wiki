@@ -40,7 +40,7 @@
 💡 **Conclusion:** Apko prioritizes **security, immutability, and reproducibility**, making it **safer than traditional Docker builds**. 
 
 
-- # **CVE**
+# **CVE**
 ### **What is CVE in Respect to Containers?**
 CVE (**Common Vulnerabilities and Exposures**) is a **publicly disclosed security vulnerability** identifier. When discussing **containers**, a CVE refers to **known security vulnerabilities in container images, software packages, or underlying dependencies**.
 
