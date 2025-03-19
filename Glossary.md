@@ -38,4 +38,101 @@
 | **Strict Dependency Resolution** 🧩                 | Only includes explicitly defined dependencies, **minimizing attack surface** from unused libraries.                                       |
 | **Transparent Build Logs** 🔍                       | Ensures all build steps are **deterministic and traceable**, useful for audits and debugging.                                             |
 
-💡 **Conclusion:** Apko prioritizes **security, immutability, and reproducibility**, making it **safer than traditional Docker builds**. 🚀 Would you like an **example security-hardened Apko configuration**?
+💡 **Conclusion:** Apko prioritizes **security, immutability, and reproducibility**, making it **safer than traditional Docker builds**. 
+
+
+- # **CVE**
+### **What is CVE in Respect to Containers?**
+CVE (**Common Vulnerabilities and Exposures**) is a **publicly disclosed security vulnerability** identifier. When discussing **containers**, a CVE refers to **known security vulnerabilities in container images, software packages, or underlying dependencies**.
+
+Each CVE:
+- Has a **unique identifier** (e.g., `CVE-2023-12345`).
+- Describes a **specific security flaw** in software.
+- Is scored based on severity using **CVSS (Common Vulnerability Scoring System)**.
+- Helps teams **identify and patch** security issues in containerized applications.
+
+---
+
+## **1️⃣ How CVEs Affect Containers**
+Containers are **built from layers** of software (OS, libraries, and applications). Any **vulnerable package inside a container** can introduce security risks.
+
+🔹 **Types of CVEs in Containers**:
+| **CVE Type** | **Example Impact** |
+|-------------|------------------|
+| **Base Image Vulnerabilities** | Outdated OS packages (e.g., `glibc`, `openssl`). |
+| **Application Library Flaws** | CVEs in dependencies (e.g., Python, Node.js libraries). |
+| **Kernel Exploits** | Vulnerabilities in the container’s runtime (e.g., Docker, Kubernetes). |
+| **Configuration Issues** | Privilege escalation due to insecure settings (e.g., running as root). |
+
+---
+
+## **2️⃣ Example of a CVE in a Container**
+Imagine you are using an **Alpine Linux-based container**:
+```dockerfile
+FROM alpine:3.14
+RUN apk add --no-cache openssl
+```
+If `openssl` in Alpine 3.14 has a **known vulnerability**, a security scanner may report:
+
+```
+CVE-2023-12345 (HIGH): OpenSSL buffer overflow vulnerability
+Affected package: openssl-1.1.1n-r0
+Fixed in: openssl-1.1.1p-r0
+```
+✅ **Solution:** Upgrade the package:
+```dockerfile
+FROM alpine:3.18
+RUN apk add --no-cache openssl=1.1.1p-r0
+```
+
+---
+
+## **3️⃣ How to Detect CVEs in Containers**
+Use **container security scanners** to find vulnerabilities.
+
+### **🔍 Scan with Trivy (Recommended)**
+```sh
+trivy image my-container:latest
+```
+📌 **Output Example:**
+```
++---------+------------------+----------+-------------------+---------------+
+| PACKAGE | VERSION          | SEVERITY | CVE ID            | FIXED VERSION |
++---------+------------------+----------+-------------------+---------------+
+| openssl | 1.1.1n-r0        | HIGH     | CVE-2023-12345    | 1.1.1p-r0     |
++---------+------------------+----------+-------------------+---------------+
+```
+
+### **🔍 Scan with Syft & Grype**
+```sh
+syft my-container:latest -o json | grype
+```
+✅ **Automates CVE scanning in CI/CD pipelines.
+
+---
+
+## **4️⃣ How to Fix CVEs in Containers**
+| **Fix Strategy** | **How to Apply** |
+|-----------------|------------------|
+| **Upgrade the base image** | Use newer versions (e.g., `FROM alpine:3.18` instead of `3.14`). |
+| **Update affected packages** | Explicitly install fixed versions (e.g., `apk add openssl=1.1.1p-r0`). |
+| **Use minimal images** | Use `distroless` or `scratch` images to reduce attack surface. |
+| **Remove unused dependencies** | Avoid installing unnecessary packages (e.g., `apk add curl` when not needed). |
+
+---
+
+## **5️⃣ Preventing CVEs in Containers**
+🚀 **Best Practices to Reduce Vulnerabilities**:
+- 🛠️ **Use smaller, security-focused images** (`distroless`, `wolfi`).
+- 🔄 **Regularly scan and update images** in CI/CD.
+- 🏗️ **Use SBOMs** (Software Bill of Materials) to track dependencies.
+- 📜 **Enable automated vulnerability alerts** in Kubernetes (`KubeClarity`, `Trivy Operator`).
+
+---
+
+## **6️⃣ Final Thoughts**
+- **CVE** is a security vulnerability that may exist in your container's base OS, application, or dependencies.
+- **Scanning tools** (Trivy, Grype) help detect and fix CVEs before deploying containers.
+- **Best practices** include **using minimal images, updating dependencies, and automating security scans**.
+
+Would you like help setting up **automated CVE scanning in your CI/CD pipeline?** 🚀
