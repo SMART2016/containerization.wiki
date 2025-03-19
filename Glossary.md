@@ -1,5 +1,6 @@
 # **Fully rootless**
-	- **Fully rootless** means that a Docker image can be **built, executed, and run without requiring root (privileged) access**inside the container or on the host system. This is particularly important for security, as running processes as **root inside a container can pose security risks** if the container is compromised.
+	
+ **Fully rootless** means that a Docker image can be **built, executed, and run without requiring root (privileged) access**inside the container or on the host system. This is particularly important for security, as running processes as **root inside a container can pose security risks** if the container is compromised.
 	- A **fully rootless** Docker image implies:
 		1. **No root user inside the container**:
 		    
@@ -15,6 +16,8 @@
 		4. **Complies with container security best practices**:
 		    
 		    - Useful for environments like **Kubernetes** or **Podman**, where security policies (e.g., OpenShift's SCC) **prevent running as root**.
+
+
 
 # **APKO Security**
 
