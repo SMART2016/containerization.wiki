@@ -1,5 +1,5 @@
 1. [Self Signing Containers](https://github.com/SMART2016/containerization/wiki/1.-How-to-self-sign-a-container--%3F)
-2. 
+2. Advantage of APK image over simple OCI or docker image
 3. APKO & Melange Example
 4. Can We Achieve All These with Simple OCI Multi-Stage Definitions?
 5. Key Distribution in APKO Image Generation
