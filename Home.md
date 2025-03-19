@@ -5,4 +5,4 @@
 5. [Key Distribution in APKO Image Generation](https://github.com/SMART2016/containerization/wiki/5.-Key-distributed-in-APKO-image-generation)
 6. [APKO Easy Reproducibility as Compared to Docker](https://github.com/SMART2016/containerization/wiki/6.-APKO-Easy-Reproducibility-as-Compared-to-Docker)
 7. [SBOM (Software Bill of Materials)](https://github.com/SMART2016/containerization/wiki/7.-SBOM)
-Glossary
+ii. [Glossary](https://github.com/SMART2016/containerization/wiki/Glossary)
